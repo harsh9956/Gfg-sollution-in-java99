@@ -1,0 +1,21 @@
+class Solution {
+    
+    
+    public ArrayList<Integer> dfsStar(int node,ArrayList<ArrayList<Integer>> adj,ArrayList<Integer> list,boolean visit[]){
+        list.add(node);
+        visit[node]=true;
+        for(int it:adj.get(node)){
+            if(visit[it]==false){
+                visit[it]=true;
+                dfsStar(it,adj,list,visit);
+            }
+        }
+        return list;
+    } 
+    public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
+        // code here
+        ArrayList<Integer> list =new ArrayList<>();
+        boolean visit[]=new boolean[adj.size()];
+        return dfsStar(0,adj,list,visit);
+    }
+}
